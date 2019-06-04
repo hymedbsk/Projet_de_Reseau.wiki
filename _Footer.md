@@ -6,6 +6,6 @@ Contact:
 
 Links:
 ======
-* [github repo](https://github.com/amostin/adminTP)
+* [github repo](https://github.com/hymedbsk/Projet_de_Reseau)
 * [dockerhub repo](https://hub.docker.com/u/hymedboussaklatan)
-* [WIKI](https://github.com/amostin/adminTP/wiki)
+* [WIKI](https://github.com/hymedbsk/Projet_de_Reseau/wiki)
