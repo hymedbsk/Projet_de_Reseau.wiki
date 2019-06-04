@@ -1,0 +1,1 @@
+Comment s’assurer qu’il fonctionne (procédure de validation)
