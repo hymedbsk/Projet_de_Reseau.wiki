@@ -1,1 +1,3 @@
-Comment configurer le service (quels fichiers, quels options, ...)
+# Guide de configuration du serveur asterisk
+
+Seulement 5 fichier sont utile
