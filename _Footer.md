@@ -2,7 +2,7 @@ Contact:
 ========
 * [Ambroise Mostin](mailto:a.mostin@students.ephec.be)
 * [Hymed Boussaklatan](mailto:h.boussaklatan@students.ephec.be)
-* [Souhaib Azzouz](mailto:s.azzouz@students.ephec.be)
+
 
 Links:
 ======
