@@ -4,7 +4,7 @@
 
 * ***Lancer la console asterisk en tapant `asterisk -r` puis taper `reload` après avoir modifié les configurations. Cela est indispensable pour que asterisk prenne les modifications et non les fichiers par défaut***
 
-## sip.conf
+## [sip.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/sip.conf)
 ***Ce fichier défini des configuration basique que nous avons quasi toute laissée par défaut***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/sip.conf`
 ```
