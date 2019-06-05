@@ -1,4 +1,4 @@
-## default.conf
+## [default.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/WEB/default.conf)
 ***Ce fichier est le fichier où est défini le premier VirtualHost.***
 ```
 <VirtualHost *:80>
@@ -9,7 +9,7 @@
 </VirtualHost>
 ```
 
-## wt12.ephec-ti.be.conf
+## [wt12.ephec-ti.be.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/WEB/wt12.ephec-ti.be.conf)
 ***Ce fichier contient la configuration du VirtualHost pour le site www.wt12.ephec-ti.be***
 ```
 <VirtualHost *:80>
@@ -41,7 +41,7 @@
 ```
 
 
-## b2b.wt12.ephec-ti.be.conf
+## [b2b.wt12.ephec-ti.be.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/WEB/b2b.wt12.ephec-ti.be.conf)
 ***Ce fichier contient la configuration du VirtualHost pour le site b2b.wt12.ephec-ti.be.***
 ```
 <VirtualHost *:80>
@@ -66,7 +66,7 @@
 ```
 
 
-## intranet.wt12.ephec-ti.be
+## [intranet.wt12.ephec-ti.be](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/WEB/intranet.wt12.ephec-ti.be.conf)
 ***Ce fichier contient la configuration du VirtualHost pour le site intranet.wt12.ephec-ti.be.***
 ```
 <VirtualHost *:80>
