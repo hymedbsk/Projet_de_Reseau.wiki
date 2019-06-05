@@ -19,7 +19,7 @@ transport=udp                   ; Définition des transports par défaut.
 srvlookup=yes                   ; Activer les recherches DNS SRV sur les appels sortants
 videosupport=yes                ;supporte les vidéos
 ```
-## users.conf
+## [users.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/users.conf)
 ***Ce fichier est utile à définir des utilisateurs***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/users.conf`
 
@@ -62,7 +62,7 @@ mailbox = 100
 ;contexte vers lequel l’appel sera dirigé. L’appel va declencher des instructions specifique au numero composé
 context = direction
 ```
-## extensions.conf
+## [extensions.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/extensions.conf)
 ***Ce fichier défini des configuration du comportement des connexions via le serveur asterisk***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/extensions.conf`
 
@@ -105,7 +105,7 @@ exten => 200,1,Dial(SIP/200&SIP/201&SIP/202,40)
 exten=>200,2,VoiceMail(120@VoiceMail&121@VoiceMail&122@VoiceMail)
 ```
 
-## voicemail.conf
+## [voicemail.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/voicemail.conf)
 ***Ce fichier défini les configuration de la messagerie vocale***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/voicemail.conf`
 Voici les paramètres généraux que nous avons principalement laissé par défaut:
@@ -138,7 +138,7 @@ Par exemple:
 [voicemail]
 100=>1234, directeur
 ```
-## iax.conf
+## [iax.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/iax.conf)
 ***Ce fichier défini des configuration du canal qui permettrais une connexion à une autre entreprise***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/iax.conf`
 
@@ -161,7 +161,7 @@ context=interco-ast-2
 qualify=yes
 ```
 
-## Dockerfile
+## [Dockerfile](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/voip/Dockerfile)
 ***Ce fichier défini les instructions utiles à la création d'une image en vue de créer un conteneur docker***
 >Pour les non-initiés à docker, il s'agit ici de condenser tout notre travail pour qu'il soit indépendant de nos machines. Nous sommes dans une dynamique "devsOps" en nous souciant de la production du produit développé.
 
