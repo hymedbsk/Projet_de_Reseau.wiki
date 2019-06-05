@@ -1,6 +1,8 @@
 # Guide de configuration du serveur asterisk
+## Prérequis
+* ***En faisant le make sample lors de l'installation, les fichiers se sont remplis de commentaire très utiles que nous conseillons vivement de lire mais pour faciliter la configuration il est recommandé de renomer les fichiers_originaux en fichier_backup en tapant : `mv chemin/vers/fichier_original chemin/vers/fichier_backup`***
 
-***En faisant le make sample lors de l'installation, les fichiers se sont remplis de commentaire très utiles que nous conseillons vivement de lire mais pour faciliter la configuration il est recommandé de renomer les fichiers_originaux en fichier_backup en tapant : `mv chemin/vers/fichier_original chemin/vers/fichier_backup`***
+* ***Lancer la console asterisk en tapant `asterisk -r` puis taper `reload` après avoir modifié les configurations. Cela est indispensable pour que asterisk prenne les modifications et non les fichiers par défaut***
 
 ## sip.conf
 ***Ce fichier défini des configuration basique que nous avons quasi toute laissée par défaut***
