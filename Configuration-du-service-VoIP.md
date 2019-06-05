@@ -2,7 +2,7 @@
 
 ***En faisant le make sample lors de l'installation, les fichiers se sont remplis de commentaire très utiles que nous conseillons vivement de lire mais pour faciliter la configuration il est recommandé de renomer les fichiers_originaux en fichier_backup en tapant : `mv chemin/vers/fichier_original chemin/vers/fichier_backup`***
 
-## 1. sip.conf
+## sip.conf
 ***Ce fichier défini des configuration basique que nous avons quasi toute laissée par défaut***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/sip.conf`
 ```
@@ -17,7 +17,7 @@ transport=udp                   ; Définition des transports par défaut.
 srvlookup=yes                   ; Activer les recherches DNS SRV sur les appels sortants
 videosupport=yes                ;supporte les vidéos
 ```
-## 1. users.conf
+## users.conf
 ***Ce fichier est utile à définir des utilisateurs***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/users.conf`
 
@@ -60,7 +60,7 @@ mailbox = 100
 ;contexte vers lequel l’appel sera dirigé. L’appel va declencher des instructions specifique au numero composé
 context = direction
 ```
-## 1. extensions.conf
+## extensions.conf
 ***Ce fichier défini des configuration du comportement des connexions via le serveur asterisk***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/extensions.conf`
 
@@ -103,7 +103,7 @@ exten => 200,1,Dial(SIP/200&SIP/201&SIP/202,40)
 exten=>200,2,VoiceMail(120@VoiceMail&121@VoiceMail&122@VoiceMail)
 ```
 
-## 1. voicemail.conf
+## voicemail.conf
 ***Ce fichier défini les configuration de la messagerie vocale***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/voicemail.conf`
 Voici les paramètres généraux que nous avons principalement laissé par défaut:
@@ -136,7 +136,7 @@ Par exemple:
 [voicemail]
 100=>1234, directeur
 ```
-## 1. iax.conf
+## iax.conf
 ***Ce fichier défini des configuration du canal qui permettrais une connexion à une autre entreprise***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/iax.conf`
 
