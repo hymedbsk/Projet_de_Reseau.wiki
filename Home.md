@@ -12,25 +12,25 @@
 >>[Troubleshooting](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Troubleshooting-du-service-DNS)  
 
 >[Service Web](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Service-Web)
->>[Installation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Installation-du-service-Web)  
->>[Configuration](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Configuration-du-service-Web)  
->>[Maintenance](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Maintenance-du-service-Web)  
->>[Validation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Validation-du-service-Web)  
->>[Troubleshooting](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Troubleshooting-du-service-Web)  
+>>* [Installation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Installation-du-service-Web)  
+>>* [Configuration](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Configuration-du-service-Web)  
+>>* [Maintenance](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Maintenance-du-service-Web)  
+>>* [Validation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Validation-du-service-Web)  
+>>* [Troubleshooting](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Troubleshooting-du-service-Web)  
 
 >[Service Mail]
->>[Installation]
->>[Configuration]
->>[Maintenance]
->>[Validation]
->>[Troubleshooting]
+>>* [Installation]
+>>* [Configuration]
+>>* [Maintenance]
+>>* [Validation]
+>>* [Troubleshooting]
 
 >[Service VoIP](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Service-VoIP)  
->>[Installation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Installation-du-service-VoIP)  
->>[Configuration](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Configuration-du-service-Web)  
->>[Maintenance](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Maintenance-du-service-Web)  
->>[Validation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Validation-du-service-Mail)  
->>[Troubleshooting](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Troubleshooting-du-service-Mail)  
+>>* [Installation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Installation-du-service-VoIP)  
+>>* [Configuration](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Configuration-du-service-Web)  
+>>* [Maintenance](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Maintenance-du-service-Web)  
+>>* [Validation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Validation-du-service-Mail)  
+>>* [Troubleshooting](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Troubleshooting-du-service-Mail)  
 
 
 
