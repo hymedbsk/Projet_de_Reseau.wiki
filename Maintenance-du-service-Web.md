@@ -6,16 +6,28 @@
 
 * Chaque hôte virtuel ayant son fichier de configuration dédié, pour s'y repérer on peut le nommer par le nom de domaine auquel il correspond, suivi de l'extension .conf. Pour un nom de domaine example.com on créera donc un fichier /etc/apache2/sites-available/example.com.conf. 
 
+
 example.com.conf
+
 <VirtualHost *:80>
+
 	ServerName example.com
+
 	ServerAlias www.example.com
+
 	DocumentRoot "/var/www/example"
+
 	<Directory "/var/www/example">
+
 		Options +FollowSymLinks
+
 		AllowOverride all
+
 		Require all granted
 	</Directory>
+
 	ErrorLog /var/log/apache2/error.example.com.log
+
 	CustomLog /var/log/apache2/access.example.com.log combined
+
 </VirtualHost>
