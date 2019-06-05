@@ -1,6 +1,3 @@
-Comment maintenir le service (mises à jour du serveur, ajout/retrait
-d’utilisateur, modification du contenu, ...)
-
 # Guide de maintenance
 *Toujours mettre à jour le système*
 ```
@@ -38,7 +35,7 @@ Ajouter un contexte à la fin du fichier en entrant vos infos à la place de cel
 * Il est nécessaire de modifier le fichier `voicemail.conf`. Pour ce faire,  il suffit d'entrer la commande: `nano /etc/asterisk/voicemail.conf`
 
 Ajouter une boite vocale à la fin du fichier en entrant vos infos à la place de celles en italique sous le format décrit ci dessous:
->[*nom_de_la_boite_vocale_mentionnée_après_le_@_dans_voiceMailMain()_du_fichier_extensions*]
+>[*nom_de_la_boite_vocale_mentionnée_après_le_@_dans_voiceMailMain()_du_fichier_extensions.conf*]
 
 >*numero_a_taper_pour_joindre_l’utilisateur* => *mot_de_passe*, *nom_utilisateur*
 
@@ -47,5 +44,13 @@ Ajouter une boite vocale à la fin du fichier en entrant vos infos à la place d
 * Il est nécessaire de modifier le fichier `iax.conf`. Pour ce faire,  il suffit d'entrer la commande: `nano /etc/asterisk/iax.conf`
 
 Dans le contexte `[general]` il est possible de redéfinir l'identifiant sip de notre serveur en entrant vos infos à la place de celles en italique sous le format décrit ci dessous:
+>register => *nom*:*motdepasse*@*domaine*
 
 Ajouter un contexte pour la connexion distante à la fin du fichier en entrant vos infos à la place de celles en italique sous le format décrit ci dessous:
+>[*nom_du_serveur_distant*]
+type=friend
+host=dynamic
+trunk=yes
+secret=*mot_de_passe*
+context=*contexte_distant_a_definir_dans_extensions.conf*
+qualify=yes
