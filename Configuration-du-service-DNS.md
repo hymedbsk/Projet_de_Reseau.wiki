@@ -1,6 +1,6 @@
 # Guide de configuration du serveur dns
 
-## Named.conf
+## [Named.conf](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/named.conf)
 ***Ce fichier est le fichier de configuration principal du serveur DNS***
 ```
   include "/etc/bind/named.conf.options"; 
@@ -8,7 +8,7 @@
   include "/etc/bind/named.conf.zones";
 ```
 
-## Named.conf.options
+## [Named.conf.options](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/named.conf.options)
 ***Ce fichier contient l'ensemble des options de configuration du serveur DNS.***
 ```
 options {
@@ -40,7 +40,7 @@ options {
 };
 ```
 
-## Named.conf.default-zones
+## [Named.conf.default-zones](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/named.conf.zones)
 ***Ce fichier est le fichier de configuration principal du serveur DNS.***
 ```
 view "default" {
@@ -76,7 +76,7 @@ view "default" {
 ```
 
 
-## Named.conf.local
+## [Named.conf.local](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/named.conf.local)
 ***Ce fichier contient la configuration locale du serveur DNS, on y déclare les zones associées au domaine.***
 ```
 acl ip_interne { 
@@ -108,7 +108,7 @@ view external {
 ```
 
 
-## db.wt12.ephec-ti.be
+## [db.wt12.ephec-ti.be](https://github.com/hymedbsk/Projet_de_Reseau/blob/master/db.wt12.ephec-ti.be)
 ***RR pour la résolution de noms***
 ```
 
