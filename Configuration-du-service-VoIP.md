@@ -20,9 +20,45 @@ videosupport=yes                ;supporte les vidéos
 ## 1. users.conf
 ***Ce fichier est utile à définir des utilisateurs***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/users.conf`
+
+Configuration basique des fonctionnalités accessible aux utilisateurs:
 ```
+callwaiting = yes
+threewaycalling = yes
+callwaitingcallerid = yes
+transfer = yes
+canpark = yes
+cancallforward = yes
+callreturn = yes
+callgroup = 1
+pickupgroup = 1
+```
+Il est possible de créer un configuration commune à tous les utilisateurs en ajoutant (!) après les [] ce qui signifie que les paramètres spécifié ici seront appliqué aux contexte qui ajoutent (template) après les [].
+Par exemple : 
+```
+[template](!)
+type=friend
+host=dynamic
+dtmfmode=rfc2833
+;désactiver les codec pour activer seulement ceux dont on a besoin
+disallow=all
+allow=ulaw
+```
+La configuration de chaque utilisateur se fait sous le format : 
+>[numero_a_taper_pour_joindre_l’utilisateur](config commune)
 
+Suivi des options nécessaire à la définition de l'utilisateur.
 
+Par exemple:
+``` 
+[100](template)
+fullname = directeur    
+username = directeur 
+;mot de passe a entrer sur le softphone pour y acceder
+secret=secret 
+mailbox = 100
+;contexte vers lequel l’appel sera dirigé. L’appel va declencher des instructions specifique au numero composé
+context = direction
 ```
 ## 1. extensions.conf
 ***Ce fichier défini des configuration du comportement des connexions via le serveur asterisk***
@@ -38,22 +74,87 @@ clearglobalvars=no
 ```
 Ensuite il s'agit de définir les contextes et les extensions qui vont être écris sous cette forme:
 >[nom_du_contexte_spécifié_dans_users.conf]
-[Les codes exposés dans ces guide proviennent de notre projet et sont adapté à notre contrainte. Veuillez suivre ce lien si vous avez du mal à adapter le code.](https://www.voip-info.org/)
+
 >exten => extension_de_l’utilisateur_appelé, priorité, action(parametres_action)
+
+Exemple:
+```
+[direction]
+exten => 105,1,Dial(SIP/${EXTEN},40, tT) ; le paramètre tT permet de transferer un appel vers une autre extension
+exten=>105,2,VoiceMail(${EXTEN}@VoiceMail)
+exten => 105,3,Hangup()
+```
+Extension a appeler pour accéder a ses voicemail:
+```
+exten=>123,1,VoiceMailMain(${CALLERID(num)}@VoiceMail)
+exten=>123,2,Hangup()
+```
+Si un utilisateur de ce contexte appelle une extension de 3 chiffre commençant par 2 il pourra se connecter aux utilisateurs du contexte compta:
+```
+exten => _2XX,1,Goto(compta,${EXTEN},1)
+```
+Théoriquement si un utilisateur de ce contexte appelle un numero entre 500 et 899 il pourra se connecter aux utilisateurs du contexte interco-ast-1 qui est un contexte specifique à l’entreprise avec laquelle on fusionne:
+```
+exten => _[5-8]XX,1,Goto(interco-ast-1,${EXTEN},1)
+```
+Tous les postes de ce contexte sonnent en même temps et partage une voicemail:
+```
+exten => 200,1,Dial(SIP/200&SIP/201&SIP/202,40)
+exten=>200,2,VoiceMail(120@VoiceMail&121@VoiceMail&122@VoiceMail)
 ```
 
-```
 ## 1. voicemail.conf
 ***Ce fichier défini les configuration de la messagerie vocale***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/voicemail.conf`
-
+Voici les paramètres généraux que nous avons principalement laissé par défaut:
 ```
+[general]
+format=wav49|gsm|wav
+; De qui la notification par courrier électronique doit-elle sembler provenir?
+serveremail=asterisk
+; Le courrier électronique doit-il contenir le message vocal en pièce jointe?
+attach=yes
+skipms=3000
+; Combien de secondes de silence avant de terminer l'enregistrement
+maxsilence=10
+; Seuil de silence
+silencethreshold=128
+; Nombre maximum de tentatives de connexion infructueuses
+maxlogins=3
+; format par défaut
+emaildateformat=%A, %B %d, %Y at %r
+pagerdateformat=%A, %B %d, %Y at %r
+; Permettre à l'utilisateur de composer et d'envoyer un message vocal à l'intérieur de                 
+; VoiceMailMain() [option 5 du menu avancé de la voicemail].
+sendvoicemail=yes 
+```
+Pour créer une boite voicemail il faut définir un contexte comme pour les extensions (d'ailleurs le contexte défini ici est utile aux extensions).
+>extensions_possédant_la_boite_vocale=>motdepasse, nom
 
+Par exemple:
+```
+[voicemail]
+100=>1234, directeur
 ```
 ## 1. iax.conf
 ***Ce fichier défini des configuration du canal qui permettrais une connexion à une autre entreprise***
 * Pour éditer ce fichier, il suffit d'entrer la commande: `nano /etc/asterisk/iax.conf`
 
-```
+Il s'agit ici de créer notre propre identifiant sip qui sera l'utilisateur enregistré dans l'autre entreprise sous le format
+>register => nom:motdepasse@domaine
 
+Par exemple:
+```
+register => AST-SRV-1:1234@51.77.141.187
+
+```
+Tout comme pour users.conf, il s'agit de définir l'utilisateur (distant dans ce cas):
+```
+[AST-SRV-1]
+type=friend
+host=dynamic
+trunk=yes
+secret=1234
+context=interco-ast-2
+qualify=yes
 ```
