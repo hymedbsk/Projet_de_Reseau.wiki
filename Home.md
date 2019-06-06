@@ -2,7 +2,22 @@
 
 * breve presentation du projet (!= service)
 * prerequis (ouvrir un terminal car toute instruction ecrite dans des `blocs` sont à coller dans le terminal avec les permissions sudo + avoir une connection à l'Internet)
-* mode d'emploi (docker run ...)
+* mode d'emploi 
+Nous avons liée notre compte github à notre compte dockerhub, donc nos images se monte automatiquement.
+Pour récupérer l'image il suffit de faire : 
+```
+Sudo docker pull hymedboussaklatan/dns2
+```
+Une fois l'images télécharger il faut pouvoir démarrer le container :
+```
+Sudo docker run --name dnsContainer -d -it -p 53:53/tcp -p 53:53/udp hymedboussaklatan/dns2
+```
+Toujours vérifier si l'image est up :
+```
+ Sudo docker ps -a
+```
+
+
 
 >[Service DNS](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Service-DNS)
 >>* [Installation](https://github.com/hymedbsk/Projet_de_Reseau/wiki/Installation-du-service-DNS)  
